@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f2340">
+<title>Thunderputt</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Barlow:wght@500;600;700;800&amp;family=Fredoka:wght@600&amp;family=Nunito:wght@600;700;800&amp;display=swap" rel="stylesheet">
+</head>
+<body>
+<header>
+  <a class="brand" href="#lobby"><img src="./img/crest.webp" alt="" width="34" height="34"><span>Thunderputt</span></a>
+  <nav>
+    <a href="#lobby" data-v="lobby">Lobby</a>
+    <a href="#play" data-v="play">Play</a>
+    <a href="#book" data-v="book">Course book</a>
+    <a href="#ranks" data-v="ranks">Rankings</a>
+    <a href="#player" data-v="player">Profile</a>
+  </nav>
+</header>
+
+<section id="play" class="view">
+  <div id="game">
+    <div id="stage" tabindex="0" aria-label="The hole. Drag to aim, pull back from the ball and let go to putt." hidden><div id="flat"></div>
+      <div id="hud"></div><div id="tip" role="status"></div><div id="big" aria-live="polite"></div><div id="pw" aria-hidden="true"><i></i><span></span></div><p id="hint"></p></div>
+    <div id="pad" hidden></div>
+    <div id="waiting" hidden>
+      <div id="wHead" class="lhead"></div>
+      <div class="ltwo"><div><h2 id="wTitle"></h2><div id="wSeats" class="lseats"></div><div id="wInvited"></div><div id="wAv" class="rowb av"></div><h2>Pick a map</h2><div id="wMaps" class="maps"></div></div>
+        <aside><div id="wGo"></div><div id="wOpts"></div></aside></div>
+    </div>
+    <div id="empty"><h2>No game running</h2><p class="note">Find a match, create a table, or watch a game from the lobby.</p><div class="rowb"><a class="btn teal" href="#lobby">Go to the lobby</a><a class="btn line2" href="#book">Practice a hole</a></div></div>
+    <div id="backing" hidden><p>Getting you back to the table</p></div>
+  </div>
+  <div id="sheet" hidden></div>
+</section>
+
+<section id="lobby" class="view"><div class="band">
+  <div class="hero"><img src="./img/banner.jpg" alt="Thunderputt: mini golf across nine worlds"><div><p>Mini golf on nine maps, from an old windmill course to the moon. Fewest strokes wins.</p>
+    <div class="rowb"><button class="go" id="create">Create a table</button><button class="line" id="alone">Play alone</button><a class="btn line" href="#book">Practice a hole</a></div></div></div>
+  <p class="note" id="lobbyState">Connecting…</p>
+  <div class="grid2">
+    <div class="card">
+      <div class="rkhead"><h3>Quick match</h3><a href="#ranks">Rankings</a></div>
+      <div class="rkchips" id="rkChips" aria-label="Your ratings"></div>
+      <label class="field"><span>Computers fill empty seats at</span><select id="qmDiff"></select></label>
+      <button class="teal" id="quick">Find a match</button>
+      <p class="note">Joins an open ranked table or opens one: nine holes on a surprise map. Ranks only move when two or more people play.</p>
+    </div>
+    <div class="card"><h3>Open tables</h3><div class="tables" id="openTables"></div><h3>Games in progress</h3><div class="tables" id="liveTables"></div></div>
+    <div class="card">
+      <h3>Lobby chat</h3>
+      <div class="feed" id="lchat" aria-live="polite"></div>
+      <form class="say" id="lsay"><input id="lmsg" maxlength="300" placeholder="Say hi to the lobby" aria-label="Message the lobby"><button class="teal">Send</button></form>
+      <p class="note" id="online"></p>
+    </div>
+    <div class="card">
+      <h3>Lobby voice</h3>
+      <div class="vc" id="vc"></div>
+      <div class="row"><button id="vjoin">Join voice</button><button id="lptt" hidden>Hold to talk</button></div>
+      <p class="note" id="vnote">Lobby voice is push-to-talk.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="book" class="view"><div class="band" id="bookBody"></div></section>
+
+<section id="player" class="view"><div class="band">
+  <h2>Your profile</h2>
+  <p class="note">Your name and sign-in come from your game launcher. Mic and volume settings are shared with your other launcher games.</p>
+  <div class="grid2">
+    <div class="card"><h3>Identity</h3>
+      <div class="row" style="gap:16px"><span id="pAv" class="bigav"></span><div><b id="pName" style="font-size:20px"></b><div class="note">From your launcher account</div></div></div>
+      <div class="stats" id="pStats"></div>
+      <p class="note" id="saveState">Saved to your launcher account.</p>
+    </div>
+    <div class="card"><h3>Audio and video</h3>
+      <div id="avSum"></div>
+      <button id="avOpen">Audio &amp; video settings</button>
+      <p class="note">Your microphone, speakers, camera, volumes and push-to-talk are set once in the launcher and used by every game. Changes apply right away, even mid-game.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="ranks" class="view"><div class="band">
+  <h2>Rankings</h2>
+  <div class="seg" id="ladTabs" style="margin-top:16px"></div>
+  <div class="grid2">
+    <div class="card" id="profile"></div>
+    <div class="card"><h3>Leaderboard</h3><div class="scroll"><table id="lb"></table></div><p class="note" id="lbNote"></p></div>
+  </div>
+  <div class="card" style="margin-top:20px"><h3>Recent games</h3><div class="scroll"><table id="recent"></table></div></div>
+</div></section>
+
+<div class="modal" id="M" hidden></div>
+<div id="toast" hidden></div>
+<div id="login" hidden><div class="box"><img src="./img/logo.webp" alt="" width="420" class="loginmark"><p id="loginMsg">Open the game from your game launcher to sign in.</p>
+  <form id="devLogin" class="say" hidden><input id="devName" maxlength="24" placeholder="Your name (dev sign-in)" aria-label="Your name"><button class="teal">Play</button></form></div></div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
