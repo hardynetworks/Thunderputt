@@ -1,0 +1,25 @@
+{
+  "name": "Thunderputt",
+  "short_name": "Thunderputt",
+  "description": "3D mini golf on nine maps with 18 holes each. Take turns or putt all at once.",
+  "start_url": "./#lobby",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1f2340",
+  "theme_color": "#1f2340",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "scope": "./"
+}

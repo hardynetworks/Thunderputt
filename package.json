@@ -1,0 +1,25 @@
+{
+  "name": "thunderputt",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Thunderputt: 3D mini golf on nine maps with 18 holes each, for family play",
+  "workspaces": [
+    "packages/rules",
+    "packages/server",
+    "packages/launcher-mock",
+    "packages/client"
+  ],
+  "scripts": {
+    "build": "npm run build -w @thunderputt/rules && npm run build -w @thunderputt/server && npm run build -w @thunderputt/launcher-mock && npm run build -w @thunderputt/client",
+    "test": "npm test -w @thunderputt/rules && npm test -w @thunderputt/server",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "dev": "npm run build -w @thunderputt/rules && concurrently -n launcher,server,client -c blue,green,magenta \"npm run dev -w @thunderputt/launcher-mock\" \"npm run dev -w @thunderputt/server\" \"npm run dev -w @thunderputt/client\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
