@@ -13,7 +13,8 @@ import { read as readPhone } from './phone.js';
 import { Playback } from './playback.js';
 import { scorecard } from './scorecard.js';
 import { sound } from './sound.js';
-import { $, ask, closeModal, esc, toast } from './ui.js';
+import { gameSound } from './launcher-sound.js';
+import { $, $$, ask, closeModal, esc, toast } from './ui.js';
 import { voice } from './voice.js';
 import { setting, waitingParts } from './waiting.js';
 
@@ -431,7 +432,7 @@ function openSheet(k: typeof sheet) {
   } else {
     const others = (T?.seats ?? []).filter(s => s && !s.bot && s.id !== T!.seats[T!.you ?? -1]?.id);
     e.innerHTML = `<div class="box panel"><h2>Menu</h2>${practice ? '' : `<div class="rowb av">${seated() ? avButton('mic') + avButton('cam') : ''}<button data-a="avset">Audio &amp; video settings</button></div>`}
-      <h3>Sound</h3>${seg('sound', sound.on, 'On', 'Off')}<h3>Camera cards by the green</h3>${seg('green', green, 'Show', 'Hide')}
+      <h3>Sound effects</h3><div class="rowb">${seg('sound', sound.on, 'On', 'Off')}${gameSound.sliderHtml()}</div><h3>Camera cards by the green</h3>${seg('green', green, 'Show', 'Hide')}
       ${seated() && !practice ? `<h3>This device</h3>${seg('pad', layout() !== 'pad', 'Full game', 'Putter for the TV')}` : ''}
       ${others.length ? `<h3>Hear other players</h3><div class="rowb">${others.map(s => `<button data-mute="${esc(s!.id)}" aria-pressed="${!voice.mutedByMe.has(s!.id)}">${esc(s!.name)}: ${voice.mutedByMe.has(s!.id) ? 'muted' : 'on'}</button>`).join('')}</div>` : ''}
       <div class="rowb"><button data-a="full">Full screen</button>${bridge.ownMenu ? '<button data-a="friends">Friends</button><button data-a="launcher">Launcher menu</button>' : ''}<button data-a="leave">Leave the table</button></div>
@@ -446,6 +447,11 @@ async function askLeave() {
 }
 
 export function initTable() {
+  gameSound.setup({
+    isOn: () => sound.on,
+    setOn: on => { if (sound.on !== on) sound.toggle(); if (sheet === 'menu') $$('#sheet [data-opt=sound] button').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.v === '1') === on))); },
+    sample: () => sound.putt(0.5),
+  });
   initVoice({ seat: voiceSeat, say: toast });
   bridge.onChange(render);
   voice.onChange(() => { render(); if (sheet === 'menu') openSheet('menu'); });
